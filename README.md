@@ -1,87 +1,88 @@
-# Virtual Dance Tutor
+# Virtual Dance Tutor — AI Pose Comparison & Performance Analysis
 
-A Python and Streamlit prototype for comparing **reference** and **practice** dance or exercise videos using MediaPipe body-pose landmarks.
+Virtual Dance Tutor (Seekh) is a computer vision project built with Python and Streamlit to help users compare their dance or exercise movements with a reference video. It uses MediaPipe pose estimation to extract body landmarks and visualize differences in movement.
 
-## What it does
+## 🎥 Project Demo
 
-- Accepts two MP4 files through a Streamlit interface.
-- Extracts 2D body landmarks frame by frame using MediaPipe Pose.
-- Centers and scales landmarks by torso length, then calculates mean joint-distance deviation.
-- Displays the number of valid paired frames, average deviation, the highest-deviation joint in the last valid frame, and a downloadable deviation-trend chart.
-- Processes uploaded videos in a temporary directory; the repository does not contain personal video samples.
+[Watch the complete project demonstration on Google Drive](https://drive.google.com/file/d/1uSBsB0418iUJ-7luUDRPxxND2CKzuM-Y/view?usp=drivesdk)
 
-**Important:** The deviation is **not** a percentage, medical assessment, objective movement-quality rating, or validated coaching score. A **lower** deviation means the compared 2D poses are closer under this calculation. Results are sensitive to camera viewpoint, framing, lighting, tracking failures, video synchronization and different frame rates. Videos are compared by frame order, not by dance-beat or time alignment.
+## Key Features
 
-## Stack
+- AI-based body pose estimation using MediaPipe
+- Dance and exercise video comparison
+- Custom reference and practice video uploads
+- Frame-by-frame landmark comparison
+- Performance deviation trend visualization
+- Interactive Streamlit dashboard
+- Downloadable comparison graph
 
-Python · Streamlit · MediaPipe Pose · OpenCV · NumPy · Matplotlib
+## Technology Stack
 
-## Project structure
+| Component | Technology |
+|---|---|
+| Frontend | Streamlit |
+| Backend | Python |
+| Pose estimation | MediaPipe |
+| Video processing | OpenCV |
+| Numerical analysis | NumPy |
+| Visualization | Matplotlib |
+
+## System Workflow
+
+```mermaid
+flowchart TD
+    A[Reference video] --> C[Pose landmark extraction]
+    B[Practice video] --> C
+    C --> D[Landmark normalization]
+    D --> E[Frame-by-frame comparison]
+    E --> F[Movement deviation analysis]
+    F --> G[Results and trend visualization]
+```
+
+## Applications
+
+- **Dance learning:** Compare practice movements with a reference performance.
+- **Exercise training:** Identify differences between practice and reference poses.
+- **Skill improvement:** Compare results across repeated practice sessions.
+
+## Project Structure
 
 ```text
 VirtualDanceTutor/
-├── app.py             # Upload UI, charts and report
-├── pose_compare.py    # Pose extraction and comparison logic
-├── requirements.txt   # Python dependencies
-├── .gitignore         # Prevents accidental upload of local videos and outputs
+├── app.py
+├── pose_compare.py
+├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
-## Run locally
+## Installation and Usage
 
-Use **Python 3.11** for the dependency versions listed here.
+Python 3.11 is recommended.
 
 ```bash
 git clone https://github.com/lakkakula09apoorva-netizen/VirtualDanceTutor.git
 cd VirtualDanceTutor
-python -m venv .venv
-```
-
-Activate the environment:
-
-- Windows PowerShell: `\.venv\Scripts\Activate.ps1`
-- macOS/Linux: `source .venv/bin/activate`
-
-Install and start:
-
-```bash
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open the local URL shown by Streamlit (typically `http://localhost:8501`). Upload a reference MP4 and a practice MP4, then choose **Compare poses**.
+Open http://localhost:8501, upload a reference and a practice MP4, and click **Compare poses**.
 
-### Command-line comparison
+## Output
 
-```bash
-python pose_compare.py path/to/reference.mp4 path/to/practice.mp4 --output-dir results
-```
+The application displays the number of valid compared frames, mean normalized pose deviation, the most different joint in the last valid frame, and a downloadable trend graph. Lower deviation indicates closer poses under the implemented calculation; it is not a validated accuracy percentage. The linked demonstration shows the original project; the current repository uses an updated comparison implementation.
 
-The script prints a summary and writes `results/score_trend.png`. Both input videos must decode in OpenCV and contain detectable poses in at least one pair of frames.
+## Future Enhancements
 
-## How comparison works
-
-```text
-Reference MP4 ──> Decode frames ──> MediaPipe Pose ──┐
-                                                     ├──> Center/scale landmarks
-Practice MP4  ──> Decode frames ──> MediaPipe Pose ──┘            │
-                                                                  ▼
-                                                     Mean 2D joint deviation
-                                                                  │
-                                                                  ▼
-                                                      Summary + trend chart
-```
-
-The original ZIP contained absolute paths tied to another Windows computer, and its comparison script ignored the uploaded file paths. This version accepts the supplied paths and runs without opening a desktop OpenCV window.
-
-## Limitations and future work
-
-This is a **prototype**, not a deployed or benchmarked coaching system. It does not currently handle temporal alignment, occlusion correction, per-user history, live webcam feedback, or real-time motion guidance. Future improvements could include timestamp synchronization, per-joint trend reports, video overlays, and testing on diverse camera setups.
-
-## Data and privacy
-
-Uploaded videos are processed locally in a temporary directory. Do not upload videos containing people without their permission. Example videos, personal uploads, generated charts, credentials, and local virtual environments are excluded from Git.
+- Real-time webcam analysis
+- AI-based improvement suggestions
+- Personalized training recommendations
+- Video synchronization and improved movement comparison
+- Multi-user dashboard
+- Cloud deployment
+- Mobile integration
 
 ## License
 
-No open-source license has been selected. Contact the repository owner regarding reuse permissions.
+This project is intended for educational, research, and demonstration purposes.
